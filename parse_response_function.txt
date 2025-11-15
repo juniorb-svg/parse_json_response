@@ -1,0 +1,31 @@
+try {
+var data = JSON.parse(jsonString);
+var kvList = [];
+if (data.items && data.items.length > 0) {
+  data.items.forEach(function (item) {
+    if (item.attributeDataValues) {
+      for (var key in item.attributeDataValues) {
+        if (item.attributeDataValues.hasOwnProperty(key)) {
+          var kvObject = {};
+          kvObject[key] = item.attributeDataValues[key];
+          kvList.push(kvObject);
+        }
+      }
+    }
+  });
+}
+// Combine all key-value pairs into a single object
+var combinedKVObject = {};
+kvList.forEach(function (kvObject) {
+  for (var key in kvObject) {
+    if (kvObject.hasOwnProperty(key)) {
+      combinedKVObject[key] = kvObject[key];
+    }
+  }
+});
+// Return the combined key-value object
+return combinedKVObject;
+} catch (error) {
+var emptyKV = [];
+return emptyKV;
+}
